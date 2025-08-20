@@ -17,18 +17,66 @@
     "commands": [
       {
         "command": "code2image.convertToImage",
-        "title": "Convert to Image"
+        "title": "$(file-media) 转换为图片",
+        "category": "Code2Image"
+      },
+      {
+        "command": "code2image.saveToFile",
+        "title": "$(save) 保存为图片文件",
+        "category": "Code2Image"
+      },
+      {
+        "command": "code2image.quickSettings",
+        "title": "$(settings-gear) 快速设置",
+        "category": "Code2Image"
       }
     ],
     "menus": {
       "editor/context": [
         {
-          "when": "editorHasSelection",
+          "when": "editorTextFocus",
           "command": "code2image.convertToImage",
-          "group": "navigation"
+          "group": "code2image@1"
+        },
+        {
+          "when": "editorTextFocus",
+          "command": "code2image.saveToFile",
+          "group": "code2image@2"
+        },
+        {
+          "when": "editorTextFocus",
+          "command": "code2image.quickSettings",
+          "group": "code2image@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "code2image.convertToImage",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "code2image.saveToFile",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "code2image.quickSettings"
         }
       ]
     },
+    "keybindings": [
+      {
+        "command": "code2image.convertToImage",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "code2image.saveToFile",
+        "key": "ctrl+shift+s",
+        "mac": "cmd+shift+s",
+        "when": "editorTextFocus"
+      }
+    ],
     "configuration": {
       "title": "Code to Image",
       "properties": {
@@ -66,6 +114,26 @@
           "type": "number",
           "default": 2,
           "description": "Scale factor for the generated image (higher values produce larger images)"
+        },
+        "code2image.fontFamily": {
+          "type": "string",
+          "default": "Consolas, Courier New, monospace",
+          "description": "Font family for the code in the generated image"
+        },
+        "code2image.watermark": {
+          "type": "string",
+          "default": "",
+          "description": "Watermark text to add to the generated image"
+        },
+        "code2image.backgroundColor": {
+          "type": "string",
+          "default": "",
+          "description": "Custom background color (hex code, e.g., #1e1e1e). Leave empty to use theme default"
+        },
+        "code2image.shadowEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable shadow effect for the generated image"
         }
       }
     }
